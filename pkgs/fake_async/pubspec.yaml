@@ -1,5 +1,5 @@
 name: fake_async
-version: 1.3.3
+version: 1.3.4-wip
 description: >-
   Fake asynchronous events such as timers and microtasks for deterministic
   testing.

@@ -345,6 +345,19 @@ void main() {
   });
 
   group('flushTimers', () {
+    test('advances the clock returned by getClock before firing a timer', () {
+      FakeAsync().run((async) {
+        final fakeClock = async.getClock(initialTime);
+        const delay = Duration(seconds: 5);
+        DateTime? firedAt;
+        Timer(delay, () => firedAt = fakeClock.now());
+
+        async.flushTimers();
+        expect(firedAt, initialTime.add(delay));
+        expect(fakeClock.now(), initialTime.add(delay));
+      });
+    });
+
     test('should flush timers in FIFO order', () {
       FakeAsync().run((async) {
         final log = <int>[];

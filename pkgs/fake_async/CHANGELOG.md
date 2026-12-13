@@ -1,3 +1,7 @@
+## 1.3.4-wip
+
+* Clarify how `flushTimers` advances the clock returned by `FakeAsync.getClock`.
+
 ## 1.3.3
 
 * Make the zone `create*Timer` and `scheduleMicrotask`
